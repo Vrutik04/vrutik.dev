@@ -17,11 +17,11 @@ export function SiteFooter() {
               <div className="relative h-10 w-10 overflow-hidden rounded-full ring-2 ring-primary/40 transition-transform duration-500 group-hover:scale-110 group-hover:ring-primary shadow-sm">
                 <img
                   src={VRUTIK_PHOTO}
-                  alt="Vrutik Patel"
+                  alt="Vrutik Vasoya"
                   className="h-full w-full object-cover object-[center_15%]"
                 />
               </div>
-              <span className="font-display text-2xl text-ink font-bold">Vrutik Patel</span>
+              <span className="font-display text-2xl text-ink font-bold">Vrutik Vasoya</span>
             </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground font-medium">
               Software engineer building scalable web and cross-platform mobile products with solid
@@ -94,7 +94,7 @@ export function SiteFooter() {
         {/* Bottom bar */}
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-center sm:mt-14 sm:flex-row sm:text-left">
           <p className="text-xs text-muted-foreground font-medium">
-            © {new Date().getFullYear()} Vrutik Patel. Designed &amp; engineered with care.
+            © {new Date().getFullYear()} Vrutik Vasoya. Designed &amp; engineered with care.
           </p>
           <a
             href="#home"

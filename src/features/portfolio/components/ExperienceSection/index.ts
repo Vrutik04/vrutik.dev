@@ -1,1 +1,1 @@
-export { ExperienceSection, Experience } from "./ExperienceSection";
+export { ExperienceSection } from "./ExperienceSection";

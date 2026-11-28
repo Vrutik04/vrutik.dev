@@ -1,1 +1,1 @@
-export { ScrollProgressBar, ScrollProgress } from "./ScrollProgressBar";
+export { ScrollProgressBar } from "./ScrollProgressBar";

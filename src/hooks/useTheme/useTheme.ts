@@ -1,30 +1,112 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
 
-export type Theme = "light" | "dark";
+export type ThemeMode = "system" | "light" | "dark";
+export type ResolvedTheme = "light" | "dark";
 
-export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("vrutik-theme") as Theme;
-      if (saved === "light" || saved === "dark") return saved;
-      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+const STORAGE_KEY = "vrutik-theme";
+
+function getSystemTheme(): ResolvedTheme {
+  if (typeof window === "undefined") return "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function getStoredMode(): ThemeMode {
+  if (typeof window === "undefined") return "system";
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {
+    // Ignore storage access errors in restricted environments
+  }
+  return "system";
+}
+
+function resolveTheme(mode: ThemeMode): ResolvedTheme {
+  return mode === "system" ? getSystemTheme() : mode;
+}
+
+function applyThemeToDom(resolved: ResolvedTheme) {
+  if (typeof document === "undefined") return;
+  document.documentElement.classList.toggle("dark", resolved === "dark");
+}
+
+let currentMode: ThemeMode = getStoredMode();
+let currentResolved: ResolvedTheme = resolveTheme(currentMode);
+const listeners = new Set<() => void>();
+
+function notify() {
+  listeners.forEach((listener) => listener());
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function getSnapshot(): ResolvedTheme {
+  return currentResolved;
+}
+
+function getServerSnapshot(): ResolvedTheme {
+  return "light";
+}
+
+function updateThemeMode(nextMode: ThemeMode) {
+  currentMode = nextMode;
+  currentResolved = resolveTheme(nextMode);
+  applyThemeToDom(currentResolved);
+
+  if (typeof window !== "undefined") {
+    try {
+      if (nextMode === "system") {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } else {
+        window.localStorage.setItem(STORAGE_KEY, nextMode);
+      }
+    } catch {
+      // Ignore storage access errors
     }
-    return "light";
-  });
+  }
+  notify();
+}
+
+/**
+ * Synchronized theme hook supporting system preference by default,
+ * plus explicit light/dark overrides shared across all components.
+ */
+export function useTheme() {
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
+    const mode = getStoredMode();
+    const resolved = resolveTheme(mode);
+    currentMode = mode;
+    if (currentResolved !== resolved) {
+      currentResolved = resolved;
+      notify();
     }
-    localStorage.setItem("vrutik-theme", theme);
-  }, [theme]);
+    applyThemeToDom(resolved);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
-  };
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleSystemChange = () => {
+      if (currentMode === "system") {
+        currentResolved = getSystemTheme();
+        applyThemeToDom(currentResolved);
+        notify();
+      }
+    };
 
-  return { theme, setTheme, toggleTheme };
+    mediaQuery.addEventListener("change", handleSystemChange);
+    return () => mediaQuery.removeEventListener("change", handleSystemChange);
+  }, []);
+
+  const setTheme = useCallback((nextMode: ThemeMode) => {
+    updateThemeMode(nextMode);
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    updateThemeMode(currentResolved === "dark" ? "light" : "dark");
+  }, []);
+
+  return { theme, mode: currentMode, setTheme, toggleTheme };
 }

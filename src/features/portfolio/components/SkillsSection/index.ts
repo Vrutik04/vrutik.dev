@@ -1,1 +1,1 @@
-export { SkillsSection, Skills } from "./SkillsSection";
+export { SkillsSection } from "./SkillsSection";

@@ -6,7 +6,7 @@ import { useTheme } from "@/hooks";
 import { EASE } from "@/shared/constants";
 import { RealisticSunIcon, RealisticMoonIcon } from "./RealisticThemeIcons";
 
-export function NavigationBar() {
+export function NavigationBar({ ready = true }: { ready?: boolean }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("#home");
   const [isScrolled, setIsScrolled] = useState(false);
@@ -82,8 +82,8 @@ export function NavigationBar() {
     <>
       <motion.header
         initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: EASE }}
+        animate={ready ? { y: 0, opacity: 1 } : { y: -80, opacity: 0 }}
+        transition={{ duration: 0.75, ease: EASE }}
         className="fixed left-1/2 top-3 z-[70] w-[min(1340px,calc(100%-16px))] -translate-x-1/2 sm:top-5 sm:w-[min(1340px,calc(100%-36px))]"
       >
         <div
@@ -102,14 +102,14 @@ export function NavigationBar() {
             <div className="relative h-9 w-9 overflow-hidden rounded-full ring-2 ring-border/80 transition-all duration-500 group-hover:scale-105 group-hover:ring-foreground/30 dark:group-hover:ring-white/40 shadow-sm">
               <img
                 src={VRUTIK_PHOTO}
-                alt="Vrutik Patel"
+                alt="Vrutik Vasoya"
                 className="h-full w-full object-cover object-[center_12%]"
               />
               <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-background animate-pulse" />
             </div>
             <div className="flex flex-col">
               <span className="text-xs font-bold leading-tight text-ink transition-colors duration-300 group-hover:text-foreground sm:text-sm">
-                Vrutik Patel
+                Vrutik Vasoya
               </span>
               <span className="text-[10px] font-semibold text-muted-foreground transition-colors duration-300 group-hover:text-foreground/80 leading-tight">
                 Software Engineer
@@ -225,12 +225,12 @@ export function NavigationBar() {
                   <div className="relative h-10 w-10 overflow-hidden rounded-full ring-2 ring-primary shadow-sm">
                     <img
                       src={VRUTIK_PHOTO}
-                      alt="Vrutik Patel"
+                      alt="Vrutik Vasoya"
                       className="h-full w-full object-cover object-[center_12%]"
                     />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-base font-bold text-ink">Vrutik Patel</span>
+                    <span className="text-base font-bold text-ink">Vrutik Vasoya</span>
                     <span className="text-xs text-muted-foreground font-semibold">
                       Software Engineer
                     </span>

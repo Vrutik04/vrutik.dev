@@ -1,1 +1,1 @@
-export { FaqSection, Faq } from "./FaqSection";
+export { FaqSection } from "./FaqSection";

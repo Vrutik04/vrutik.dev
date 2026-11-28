@@ -1,1 +1,1 @@
-export { ServicesSection, Services } from "./ServicesSection";
+export { ServicesSection } from "./ServicesSection";
