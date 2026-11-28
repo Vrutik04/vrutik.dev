@@ -1,1 +1,1 @@
-export { useTheme, type Theme } from "./useTheme";
+export { useTheme, type ThemeMode, type ResolvedTheme } from "./useTheme";

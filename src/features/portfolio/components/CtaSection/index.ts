@@ -1,1 +1,1 @@
-export { CtaSection, Cta } from "./CtaSection";
+export { CtaSection } from "./CtaSection";

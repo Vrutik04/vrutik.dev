@@ -68,5 +68,3 @@ export function FaqSection() {
     </section>
   );
 }
-
-export { FaqSection as Faq };

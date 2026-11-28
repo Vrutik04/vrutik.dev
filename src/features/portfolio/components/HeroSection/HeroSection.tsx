@@ -7,7 +7,13 @@ import { Hero3DCanvas } from "./Hero3DCanvas";
 
 const ROLE_TAGS = ["Software Engineering", "Mobile & Web", "DevOps & Cloud Exposure"];
 
-export function HeroSection() {
+export function HeroSection({
+  ready = true,
+  canvasReady = ready,
+}: {
+  ready?: boolean;
+  canvasReady?: boolean;
+}) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const portraitCardRef = useRef<HTMLDivElement>(null);
 
@@ -43,10 +49,10 @@ export function HeroSection() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative flex min-h-[calc(100svh-1rem)] flex-col justify-center overflow-hidden pb-8 pt-20 sm:pb-10 sm:pt-24 md:pb-12 md:pt-24"
+      className="relative flex flex-col overflow-hidden pb-6 pt-22 sm:min-h-[calc(100svh-1rem)] sm:justify-center sm:pb-10 sm:pt-24 md:pb-12"
     >
-      {/* Interactive 3D Three.js Canvas */}
-      <Hero3DCanvas />
+      {/* Interactive 3D Three.js Canvas — mounted after splash WebGL context disposes */}
+      {canvasReady ? <Hero3DCanvas /> : null}
 
       {/* Multi-layer ambient backlight & 3D glow */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[500px] w-[750px] max-w-[140vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,color-mix(in_oklab,var(--primary)_24%,transparent)_0%,color-mix(in_oklab,var(--primary)_8%,transparent)_50%,transparent_75%)] blur-3xl" />
@@ -61,9 +67,15 @@ export function HeroSection() {
 
       {/* Background watermark text (Big, bold, zoomed architectural typography) */}
       <div className="pointer-events-none absolute inset-x-0 top-12 sm:top-14 md:top-16 lg:top-20 flex justify-center overflow-hidden select-none z-0">
-        <motion.div style={{ y: backgroundY }} className="w-full text-center">
-          <span className="font-display select-none whitespace-nowrap bg-gradient-to-b from-primary/30 via-primary/14 to-transparent bg-clip-text text-[13.5vw] font-bold tracking-tight text-transparent drop-shadow-[0_2px_20px_color-mix(in_oklab,var(--primary)_18%,transparent)] xl:text-[10.5rem] 2xl:text-[12rem]">
+        <motion.div
+          style={{ y: backgroundY }}
+          className="flex w-full flex-col items-center text-center"
+        >
+          <span className="font-display select-none whitespace-nowrap bg-gradient-to-b from-primary/30 via-primary/14 to-transparent bg-clip-text text-[12.5vw] font-bold leading-[0.95] tracking-tight text-transparent drop-shadow-[0_2px_20px_color-mix(in_oklab,var(--primary)_18%,transparent)] xl:text-[9.5rem] 2xl:text-[11rem]">
             SOFTWARE ENGINEER
+          </span>
+          <span className="font-display mt-1 select-none whitespace-nowrap bg-gradient-to-b from-primary/22 via-primary/10 to-transparent bg-clip-text text-[10vw] font-bold leading-[0.95] tracking-tight text-transparent sm:mt-2 xl:text-[7.5rem] 2xl:text-[8.75rem]">
+            VRUTIK VASOYA
           </span>
         </motion.div>
       </div>
@@ -73,7 +85,7 @@ export function HeroSection() {
           {/* Top tagline pill */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
             transition={{ duration: 0.6, ease: EASE }}
             className="mb-1.5 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-surface/90 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.22em] text-primary backdrop-blur-md shadow-sm transition-all hover:border-primary/50 hover:scale-105 sm:text-xs"
           >
@@ -88,7 +100,7 @@ export function HeroSection() {
           <motion.div
             ref={portraitCardRef}
             initial={{ opacity: 0, scale: 0.92, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
+            animate={ready ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.92, y: 16 }}
             transition={{ duration: 0.9, ease: EASE }}
             style={{
               y: portraitY,
@@ -115,7 +127,7 @@ export function HeroSection() {
             >
               <img
                 src={VRUTIK_PHOTO}
-                alt="Portrait of Vrutik Patel, software engineer"
+                alt="Portrait of Vrutik Vasoya, software engineer"
                 className="h-full w-full object-cover object-[center_12%] transition-transform duration-[1000ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
               />
               {/* Dynamic 3D specular shine layer */}
@@ -132,7 +144,7 @@ export function HeroSection() {
           {/* Headline */}
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             transition={{ delay: 0.12, duration: 0.8, ease: EASE }}
             className="font-display mt-4 max-w-3xl text-2xl font-extrabold leading-[1.12] text-ink text-balance sm:mt-5 sm:text-3xl md:text-4xl lg:text-[2.65rem] xl:text-[3rem]"
           >
@@ -146,7 +158,7 @@ export function HeroSection() {
           {/* Subtitle */}
           <motion.p
             initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
             transition={{ delay: 0.2, duration: 0.8, ease: EASE }}
             className="mt-2.5 max-w-2xl text-xs leading-relaxed text-muted-foreground text-balance sm:mt-3 sm:text-sm md:text-[0.95rem] font-medium"
           >
@@ -158,7 +170,7 @@ export function HeroSection() {
           {/* Action buttons & role tags */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
             transition={{ delay: 0.28, duration: 0.7, ease: EASE }}
             className="mt-4 flex w-full flex-col items-center gap-3.5 sm:mt-5"
           >

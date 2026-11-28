@@ -72,7 +72,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "author", content: "Vrutik Patel" },
+      { name: "author", content: "Vrutik Vasoya" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -94,11 +94,21 @@ export const Route = createRootRoute({
   errorComponent: ErrorPage,
 });
 
+const THEME_INIT_SCRIPT = `(() => {
+  try {
+    const saved = localStorage.getItem("vrutik-theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const isDark = saved === "dark" || (saved !== "light" && prefersDark);
+    document.documentElement.classList.toggle("dark", isDark);
+  } catch {}
+})();`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>
         {children}

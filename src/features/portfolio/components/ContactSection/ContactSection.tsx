@@ -79,7 +79,7 @@ export function ContactSection() {
     // 1. Trigger toast notification
     showToast(
       "Your response submitted successfully!",
-      "Vrutik Patel will contact you soon.",
+      "Vrutik Vasoya will contact you soon.",
       "success",
     );
 

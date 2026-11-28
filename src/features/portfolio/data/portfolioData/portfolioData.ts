@@ -204,21 +204,21 @@ export const EXPERIENCE: ExperienceItem[] = [
     company: "Protocolzone Pvt. Ltd.",
     period: "Jul 2026 — Present",
     location: "Ahmedabad",
-    tag: "Product development",
+    tag: "React Native Developer",
   },
   {
-    role: "Software Engineer (Intern)",
+    role: "Software Engineer (Internship)",
     company: "Protocolzone Pvt. Ltd.",
     period: "Apr 2026 — Jun 2026",
     location: "Ahmedabad",
-    tag: "Mobile development",
+    tag: "React Native Developer",
   },
   {
-    role: "Software Engineer (Intern)",
+    role: "Software Engineer (Internship)",
     company: "Binary Web Solutions",
     period: "Jan 2026 — Apr 2026",
     location: "Ahmedabad",
-    tag: "Frontend development",
+    tag: "React Native Developer",
   },
 ];
 
